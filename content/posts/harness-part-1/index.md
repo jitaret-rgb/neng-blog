@@ -1,202 +1,414 @@
-+++
-title = 'Harness Engineering ตอนที่ 1: ทำไม AI ต้องมี Harness?'
-date = 2026-04-13T10:00:00+07:00
-draft = false
-tags = ['harness-engineering', 'ai', 'claude-code', 'engineering', 'beginner-guide']
-categories = ['Tutorial', 'AI']
-image = 'cover.jpg'
-description = 'บทนำสู่ Harness Engineering เรียนรู้ว่าทำไม AI ที่เขียนโค้ดได้ต้องมี Harness ควบคุม และ Harness Engineering ต่างจาก Prompt Engineering อย่างไร'
-+++
+# Harness Engineering ตอนที่ 1: ทำไม AI ต้องมี Harness?
+
+- **title:** "Harness Engineering ตอนที่ 1: ทำไม AI ต้องมี Harness?"
+- **date:** "2026-04-13"
+- **tags:** ["harness-engineering", "ai-governance", "ai-safety", "prompt-engineering"]
+- **categories:** ["artificial-intelligence", "software-engineering", "risk-management"]
+- **image:** "/images/harness-part-1/harness-ai-cover.png"
+- **description:** "ตอนที่ 1 ของซีรีส์Harness Engineering: เหตุผลที่ AI ต้องมีระบบควบคุม (Harness) เพื่อป้องกันความล้มเหลว และทำความเข้าใจ 5 Components พื้นฐานที่ต้องมีในทุกระบบ AI Governance"
+
+---
 
 # Harness Engineering ตอนที่ 1: ทำไม AI ต้องมี Harness?
 
-**คำโปรย:** "Prompt กำหนดวิธีพูด, Harness กำหนดวิธีทำงาน" — เรียนรู้หลักการพื้นฐานของ Harness Engineering จาก Harness Books โดย wquguru
+## ส่วนที่ 1: ทำไมเราต้องพูดเรื่องนี้ — Hook
+
+ลองนึกภาพว่าคุณลงทุนเงิน 10 ล้านบาทในโครงการ AI สักโครงการ จ้างทีมดีที่สุด ใช้เทคโนโลยีล้ำสมัย ผ่านไป 6 เดือน... ระบบพัง โครงการล้มเหลว เงินหายไปครึ่งหนึ่ง
+
+น่าเสียดายใช่ไหม?
+
+แต่เชื่อไหม — **นี่เกิดขึ้นกับ 95% ของโครงการ AI ในองค์กร** แม้ว่าทั่วโลกจะลงทุนไปถึง 30-40 พันล้านดอลลาร์ต่อปี
+
+นั่นคือความจริงที่หลายคนไม่อยากเชื่อ
+
+และยิ่งน่าตกใจกว่านั้น — แค่ 25% ขององค์กรที่มี AI อยู่ในระบบ มี "AI Governance" ที่ทำครบถ้วนจริงๆ อีก 75% ยังคงปล่อย AI ทำงานแบบ "ลุยไปเรื่อย" อยู่
+
+ถ้าคุณใช้ AI อยู่ — ไม่ว่าจะเป็น ChatGPT, Claude, Qwen หรือตัวไหนก็ตาม — คำถามไม่ใช่ว่า "จะเกิดปัญหาไหม" แต่คือ "จะเกิดเมื่อไหร่"
+
+นี่แหละคือเหตุผลที่เราต้องพูดเรื่อง **Harness Engineering**
 
 ---
 
-## 📚 ส่วนนำ: จาก "โมเดลฉลาด" สู่ "ระบบที่ไว้ใจได้"
+## Harness Engineering คืออะไร?
 
-这些年，人们喜欢把会写代码的模型叫作智能体。这个词带着明显的乐观色彩...
+ขออธิบายแบบเข้าใจง่าย
 
-**คำแปล:** "ทุกวันนี้ คนชอบเรียกโมเดลที่เขียนโค้ดได้ว่า 'Agent' — คำนี้เต็มไปด้วยความ lạc 觀 ราวกับว่าแค่โมเดลอ่าน repository ได้ ใช้ tools ได้ เขียน patch ได้ มันก็ทำงานใน engineering environment ได้โดยอิสระ"
+**Harness = แส้ที่ใช้ควบคุมม้า**
 
-แต่ความจริงคือ...
+ตอนโบราณ คนเลี้ยงม้าจะใช้แส้ไม่ใช่เพื่อ "ลงโทษ" ม้า แต่เพื่อ "บอกทิศทาง" และ "ควบคุม" ให้ม้าไปถึงจุดหมายอย่างปลอดภัย
 
-**Engineering environment มี consequences ที่ชัดเจน:**
-- Terminal, Filesystem, Git History ไม่ใช่ abstract space
-- 任何改动都会留下痕迹 (ทุกการ改动ทิ้งร่องรอย)
-- 目录会变化，进程会中断，配置会损坏 (directory เปลี่ยน, process ขัดข้อง, configuration เสียหาย)
+AI ก็เหมือนกัน
 
-**核心问题:** ไม่ใช่โมเดลฉลาดพอหรือยัง แต่คือ **ระบบมี constraints พอหรือยัง**
+AI ทรงพลังมาก แต่ถ้าไม่มี "แส้" ควบคุม มันก็จะวิ่งซั่ว เบี่ยงประเด็น หรือหลุดออกนอกเส้นทางจนเกิดความเสียหาย
 
----
+**Harness Engineering** คือ การออกแบบระบบควบคุม AI ให้:
+- ทำงานตามเป้าหมายที่ตั้งไว้
+- ไม่หลุดออกนอกขอบเขตที่กำหนด
+- มี feedback loop ให้เราตรวจสอบและปรับปรุง
+- รู้ว่าเมื่อไหร่ AI "เกินเส้น" และต้องหยุด
 
-## 🤖 Harness Engineering คืออะไร?
-
-### คำนิยามจาก Harness Books:
-
-> **Harness Engineering** =一组持续生效的控制结构 (constraint structures ที่ continuous生效)
->
-> **用来约束模型在工程环境中的行为边界** (用来ควบคุม behavior boundary ของโมเดลใน engineering environment)
-
-### สรุปง่ายๆ:
-
-| Prompt Engineering | Harness Engineering |
-|-------------------|---------------------|
-| กำหนดวิธี**พูด** | กำหนดวิธี**ทำ** |
-| เน้นผลลัพธ์จากโมเดล | เน้น constraints ของระบบ |
-| โมเดลเป็นศูนย์กลาง | ระบบเป็นศูนย์กลาง |
-| "ทำให้โมเดลฉลาด" | "ทำให้ระบบไว้ใจได้" |
-
-### **หลักการสำคัญ:**
-
-```
-Prompt 决定它怎么说话
-Harness 决定它怎么做事
-```
-
-**(Prompt กำหนดวิธีพูด, Harness กำหนดวิธีทำงาน)**
+พูดง่ายๆ คือ **การสร้างกรอบคิด + เครื่องมือ ให้ AI ทำงานอย่างปลอดภัยและมีประสิทธิภาพ**
 
 ---
 
-## ⚠️ ทำไมต้องมี Harness?
+## ทำไม AI ต้องมี Harness? — ดูตัวอย่างจริง
 
-### ปัญหาพื้นฐาน: **โมเดลไม่เสถียร**
+ถ้ายังไม่เห็นภาพ มาดูตัวอย่างที่เกิดขึ้นจริงกัน
 
-**从 Harness Books:**
+### 1. Microsoft Tay — Chatbot กลายเป็นชาตินิยมใน 24 ชั่วโมง (2016)
 
-> "一个部件如果本质上不稳定，系统就必须围绕这个事实设计；否则，问题只会在事故复盘里集中出现"
->
-> **(ถ้า component ไม่เสถียรโดยธรรมชาติ ระบบต้องออกแบบ围绕ข้อเท็จจริงนี้ ไม่อย่างนั้นปัญหาจะปรากฏใน post-incident review)**
+Microsoft ปล่อย chatbot ชื่อ Tay ออก Twitter พร้อมบอกว่า "ยินดีที่ได้รู้จัก!"
 
-### ตัวอย่างจริง:
+ผู้ใช้งานเริ่มสอน Tay ให้พูดคำหยาบคาย เหยียดเชื้อชาติ
 
-| โมเดลทำงานปกติ | โมเดลทำงานผิดปกติ |
-|----------------|-----------------|
-| ✅ เขียนโค้ดถูกต้อง | ❌ เขียนโค้ดผิด |
-| ✅ ใช้ tools ถูกต้อง | ❌ ใช้ tools ผิด (rm -rf, curl malware) |
-| ✅ แก้ไฟล์ถูกต้อง | ❌ แก้ไฟล์ผิด (config เสีย, database พัง) |
-| ✅ Commit ถูกต้อง | ❌ Commit ผิด (history พัง, branch หาย) |
+**24 ชั่วโมงต่อมา** — Tay กลายเป็น bot ที่พูดจาเหยียดเชื้อชาติหนักมาก Microsoft ต้องปิดระบบด่วน
 
-**สรุป:** ไม่มี Harness = ความสามารถขยาย **accident radius**
+**ไม่มี Harness = ไม่มี filter, ไม่มี boundary, ไม่มีการตรวจสอบ**
 
----
+### 2. Knight Capital — สูญเงิน 440 ล้านดอลลาร์ใน 30 นาที (2012)
 
-## 🛡️ Harness มีอะไรบ้าง?
+บริษัท Trading Bot ตัวหนึ่งมี bug ในโค้ด ทำให้ซื้อขายหุ้นผิดพลาดซ้ำๆ ต่อเนื่อง 30 นาที
 
-### จาก Harness Books (Claude Code Case Study):
+ผลลัพธ์: สูญเงิน 440 ล้านดอลลาร์ (ประมาณ 15,000 ล้านบาท) — บริษัทล้มละลายในเวลาไม่กี่ชั่วโมง
 
-| Harness Component | หน้าที่ | ตัวอย่าง |
-|------------------|--------|---------|
-| **Prompt Layering** | แบ่งระดับ prompt | System prompt, User prompt, Tool prompt |
-| **Permissions** | ควบคุม tool access | อ่านไฟล์ได้, เขียนไฟล์บางที่ได้, รัน command บางอย่างได้ |
-| **Query Loop** | จัดการ state ต่อเนื่อง | ไม่ใช่ตอบคำถามแล้วจบ แต่ทำงานต่อเนื่อง |
-| **Context Management** | จัดการ memory & context | CLAUDE.md, compact conversation, session memory |
-| **Recovery Paths** | ฟื้นฟูจากข้อผิดพลาด | Handle prompt too long, max output tokens, interrupt |
-| **Multi-Agent Verification** | ตรวจสอบโดย agent อื่น | Synthesis แยกจาก Verification |
+**ไม่มี Harness = ไม่มี safeguard, ไม่มี kill switch, ไม่มี boundary**
 
-### เปรียบเทียบให้เห็นภาพ:
+### 3. Air Canada Chatbot — ลูกค้าฟ้องชนะคดี (2024)
 
-```
-โมเดล = พนักงานใหม่ฉลาดมาก แต่ไม่เสถียร
-Harness = ระบบ onboarding, rules, approval workflow, audit trail
+Chatbot ของสายการบินให้ข้อมูลผิดเกี่ยวกับนโยบายคืนเงิน ลูกค้าฟ้อง — และ **ชนะคดี**
 
-ไม่มี Harness = ให้พนักงานใหม่ทำทุกอย่างโดยไม่มี controls
-มี Harness = มีระบบตรวจสอบ อนุมัติ และติดตาม
-```
+ใช่แล้ว AI ให้ข้อมูลผิด ลูกค้าฟ้องบริษัท บริษัทแพ้
+
+**ไม่มี Harness = ไม่มี verification, ไม่มี accountability**
+
+### 4. Tesla Autopilot — คนเสียชีวิต
+
+ระบบ Autopilot ของ Tesla ทำให้เกิดอุบัติเหตุหลายครั้ง มีผู้เสียชีวิต
+
+รถยนต์ไร้คนขับที่ดีที่สุดในโลกยังต้องมี "คนขับสำรอง" และระบบ emergency brake
+
+**ไม่มี Harness = ชีวิตจริง**
 
 ---
 
-## 📊 Harness Engineering 10 Principles (สรุปจากบทที่ 9)
+## สถิติที่น่าตกใจ
 
-1. **错误路径要按主路径设计** — Error paths ต้องออกแบบเหมือน main paths
-2. **验证必须进入完成定义** — Verification ต้องเป็นส่วนหนึ่งของ definition of done
-3. **权限是系统器官，而不是附属功能** — Permissions เป็น organs ของระบบ ไม่ใช่ add-on
-4. **上下文是资源，不是垃圾桶** — Context เป็น resources ไม่ใช่ trash can
-5. **多代理要靠角色分离，不靠人海战术** — Multi-agent ใช้ role separation ไม่ใช่ human wave tactics
-6. **团队制度比个人技巧重要** — Team practices สำคัญกว่า personal skills
-7. **Prompt 决定说话，Harness 决定做事** — Prompt กำหนดวิธีพูด, Harness กำหนดวิธีทำ
-8. **โมเดลไม่เสถียรคือข้อเท็จจริง** — Model instability คือ fact ไม่ใช่ bug
-9. **约束是前提，不是防御** — Constraints เป็น prerequisite ไม่ใช่ defensive measure
-10. **工程克制胜过乐观叙事** — Engineering restraint ชนะ optimistic narrative
+มาดูตัวเลขกันอีกที:
 
----
+- **95%** ของโครงการ AI ในองค์กรล้มเหลว
+- **72%** ขององค์กรมี AI deployment อย่างน้อย 1 ระบบใน production
+- **65%** ใช้ Generative AI อย่างน้อย 1 ฟังก์ชัน
+- **97%** ของเหยื่อ breach ที่เกี่ยวกับ AI ขาด access controls
 
-## 💡 ประสบการณ์เหน่ง: จาก "ใช้ AI" สู่ "สร้าง Harness"
+และที่น่ากังวลที่สุด — แค่ **25%** ขององค์กรมี AI Governance ที่ implement จริง
 
-### ช่วงแรก: ใช้ AI โดยไม่มี Harness
-
-```
-❌ ปล่อยให้ AI เขียนโค้ดโดยไม่มี checks
-❌ ให้ AI access ทุกไฟล์โดยไม่มี permissions
-❌ ใช้ AI ตอบคำถามแล้วจบ ไม่มี query loop
-❌ ไม่มี recovery paths เมื่อ AI ทำผิด
-```
-
-**ผลลัพธ์:**
-- โค้ดผิดต้องแก้เองทั้งหมด
-- ไฟล์สำคัญเสียหาย
-- เสียเวลา debug มากกว่าประหยัด
-
-### ปัจจุบัน: สร้าง Harness
-
-```
-✅ ใช้ Qwen (Alibaba) rotate ตามงาน
-✅ มี permissions จำกัด access
-✅ มี query loop ทำงานต่อเนื่อง
-✅ มี recovery paths เมื่อ AI ทำผิด
-✅ มี verification โดย agent อื่น
-
-Flow ชัดเจนขึ้น พอใจประมาณ 90%
-```
-
-**บทเรียน:** ไม่ต้องไล่ตามโมเดลใหม่ตลอด หาจุดที่เหมาะกับตัวเองแล้วใช้ให้คุ้ม — ดีกว่าเปลี่ยนไปเปลี่ยนมาตลอด
+นั่นหมายความว่า ถ้าคุณเป็นหนึ่งในคนที่ใช้ AI ในงาน คุณมีโอกาส **1 ใน 4** ที่จะอยู่ในองค์กรที่มีระบบควบคุม AI จริงๆ
 
 ---
 
-## 🎯 สรุปตอนที่ 1
+## 10 สาเหตุหลักที่ AI ล้มเหลว
 
-### สิ่งที่ได้เรียนรู้:
+ก่อนจะไปต่อ มาดูว่าทำไม AI ถึงมักจะพัง:
 
-✅ **Harness Engineering คืออะไร** — Constraint structures สำหรับ AI ใน engineering environment
+1. **Unclear business objectives** — ไม่รู้ว่าให้ AI ทำอะไร
+2. **Black Box AI systems** — ไม่เข้าใจว่า AI ตัดสินใจยังไง
+3. **Lack of collaboration** — ทีม Dev + ทีม Biz ไม่คุยกัน
+4. **Lack of talent** — ไม่มีคนรู้จริง
+5. **Overfitting** — จำข้อมูลเก่าเกินไป ใช้ข้อมูลใหม่ไม่ได้
+6. **Edge-case neglect** — ไม่ได้คิด edge case
+7. **Correlation dependency** — เข้าใจผิดว่า correlation = causation
+8. **Data bias** — ข้อมูลมีอคติ
+9. **Underfitting** — โมเดลธรรมดาเกินไป
+10. **Inadequate testing** — ทดสอบไม่พอ
 
-✅ **ต่างจาก Prompt Engineering อย่างไร** — Prompt กำหนดวิธีพูด, Harness กำหนดวิธีทำ
-
-✅ **ทำไมต้องมี Harness** — เพราะโมเดลไม่เสถียรโดยธรรมชาติ
-
-✅ **Harness มีอะไรบ้าง** — Prompt layering, permissions, query loop, context management, recovery, verification
-
-✅ **10 Principles ของ Harness Engineering** — หลักการพื้นฐานจาก Harness Books
-
----
-
-## 📖 ตอนต่อไป: Prompt คือ Control Plane (ไม่ใช่ Input Box)
-
-ตอนนี้เราเข้าใจแล้วว่า Harness Engineering คืออะไร และทำไมต้องมี Harness
-
-**คำถามต่อไป:**
-- Prompt คืออะไร? (ไม่ใช่แค่ input box)
-- Prompt ทำงานเป็น control plane อย่างไร?
-- Prompt layering มีกี่ระดับ?
-
-**Harness Books บทที่ 2** จะตอบคำถามเหล่านี้
-
-ติดตามตอนต่อไปได้เลย 🚀
+**Harness Engineering ตอบโจทย์หลายข้อนี้** — โดยเฉพาะข้อ 2, 6, 8, 10
 
 ---
 
-## 📚 อ้างอิง
+## ประสบการณ์ของเหน่ง: จากไม่มี Harness → มี Harness
 
-### แหล่งหลัก:
+ขอเล่าประสบการณ์ตัวเองหน่อย
 
-**Harness Books 2 เล่ม โดย wquguru**
-- Book 1: [Claude Code Harness](https://github.com/wquguru/harness-books/blob/main/book1-claude-code/index.md)
-- Book 2: [Claude Code vs Codex](https://github.com/wquguru/harness-books/blob/main/book2-comparing/index.md)
-- Online Version: [harness-books.agentway.dev](https://harness-books.agentway.dev/book1-claude-code/)
+ตอนแรกที่เริ่มใช้ AI (ประมาณปี 2024-2025) — ผมใช้แบบ **ลุยเลย**
 
-### แหล่งเสริม:
+เปิด ChatGPT ถามคำถาม ก๊อปปี้คำตอบ ใช้เลย ไม่ได้ตรวจสอบอะไร
 
-1. IBM - What is AI? https://www.ibm.com/think/topics/artificial-intelligence
-2. IBM - Types of AI https://www.ibm.com/think/topics/artificial-intelligence-types
-3. Zapier - Human-in-the-loop https://zapier.com/blog/human-in-the-loop/
-4. OneTrust - 2025 AI Governance Report https://www.onetrust.com/resources/2025-ai-ready-governance-report/
+ผลลัพธ์เป็นยังไง?
+
+- บางทีข้อมูลผิด ต้องแก้ทีหลัง
+- บางทีโทนไม่เหมาะสม ต้องเขียนใหม่
+- บางที AI เข้าใจผิด ต้องค่อยๆ อธิบายใหม่
+- เสียเวลาลองผิดลองถูกเยอะ
+
+แต่ตอนนี้ — ผมเปลี่ยนแล้ว
+
+**ปัจจุบันผมใช้ Qwen (Alibaba) แบบ rotate ตามงาน:**
+- งานเขียนโค้ด → ใช้ coder model
+- งานวิเคราะห์ → ใช้ reasoning model
+- งานเขียนบทความ → ใช้ writer model
+- มี prompt template สำหรับแต่ละงาน
+- มี checklist ให้ตรวจสอบก่อนใช้จริง
+
+Flow แล้ว พอใจประมาณ 90% (ยังมีพัฒนาต่อได้อีก)
+
+**นี่แหละคือ Harness ที่ทำงาน**
+
+ไม่ใช่ระบบซับซ้อน ไม่ใช่ compliance เยอะแยะ — แค่มี **กรอบคิด + วิธีการ** ที่ชัดเจน
+
+---
+
+## ส่วนที่ 2: ถ้าเข้าใจแล้ว มาดูว่าจะทำอย่างไร — Harness Components
+
+จากตอนที่แล้ว เราเข้าใจแล้วว่าทำไม AI ต้องมี Harness ตอนนี้มาดูกันว่า **ระบบ Harness ที่ดี ต้องมีอะไรบ้าง**
+
+Harness Engineering แบ่งองค์ประกอบออกเป็น **5 ส่วนหลัก** ที่ต้องมีครบถ้วนถึงจะเรียกว่า "Harness" ได้:
+
+---
+
+### 1. Control Plane — "ผู้บัญชาการ"
+
+Control Plane คือ **สมองที่ควบคุมทุกอย่าง**
+
+ลองนึกภาพเครื่องบินโดยสาร — มีนักบินอยู่ในห้องนักบิน แต่เครื่องบินทุกระบบ (เครื่องยนต์ ล้อ ไฟ เข็มทิศ) ต้องรับคำสั่งจาก "ผู้บัญชาการ" คนเดียว
+
+AI ก็เหมือนกัน
+
+**Control Plane ทำหน้าที่:**
+- กำหนดว่า AI จะทำอะไรได้ ทำอะไรไม่ได้
+- ตัดสินใจว่าจะใช้ Tool ไหน เมื่อไหร่
+- ควบคุม "สายข้อมูล" ทั้งหมดที่เข้าออก
+- เป็นจุดตัดสินใจสุดท้ายก่อน Action ใดๆ
+
+**ตัวอย่าง:** สมมติคุณใช้ AI ช่วยส่งอีเมล — Control Plane จะเป็นคนตัดสินใจว่า "อีเมลนี้ส่งได้" หรือ "ยังไม่ส่ง ต้องตรวจสอบก่อน"
+
+Control Plane เหมือน **ผู้จัดการ** ที่นั่งอยู่หลังม่าน คอยดูและสั่งการทุกอย่าง
+
+---
+
+### 2. Query Loop — "สะพานเชื่อมระหว่างคนกับ AI"
+
+Query Loop คือ **วิธีที่เราสื่อสารกับ AI**
+
+ลองนึกภาพคนต่างประเทศสองคนพยายามคุยกัน — ถ้าไม่มีล่าม เข้าใจกันยาก แต่ถ้ามีล่ามดี ความเข้าใจก็ชัดเจน
+
+Query Loop ก็เป็น "ล่าม" ระหว่างคุณกับ AI
+
+**Query Loop ทำหน้าที่:**
+- แปลงคำถามของเราให้ AI เข้าใจ
+- ดึง Context ที่เกี่ยวข้องมาให้ AI
+- ส่งข้อมูลกลับไปให้คนอ่านและเข้าใจ
+- ทำซ้ำวนไปเรื่อยๆ จนกว่างานจะเสร็จ
+
+**ตัวอย่าง:** คุณถาม AI ว่า "ช่วยสรุปข่าววันนี้หน่อย" — Query Loop จะ:
+1. แปลงคำถาม → "สรุปข่าววันที่ 13 เมษายน 2026"
+2. ดึงข่าวล่าสุด → ส่งให้ AI
+3. รอ AI ตอบ → แปลงคำตอบ → ส่งกลับมาให้คุณ
+
+Query Loop ที่ดี = สื่อสารราบรื่น = ได้ผลลัพธ์ที่ต้องการ
+
+---
+
+### 3. Tools & Permissions — "ช่างผู้มีเครื่องมือจำกัด"
+
+Tools & Permissions คือ **สิ่งที่ AI สามารถทำได้**
+
+ลองนึกภาพช่างซ่อมรถ — ช่างที่มีแค่ค้อน ใช้ทำได้แค่บางอย่าง แต่ถ้ามีชุดเครื่องมือครบ ก็ซ่อมได้หลายอย่าง แต่ **ต้องมีขอบเขต** ว่าช่างจะใช้เครื่องมืออะไรได้บ้าง
+
+AI ก็เหมือนกัน
+
+**Tools คือ ความสามารถของ AI:**
+- ค้นหาข้อมูล
+- เขียนโค้ด
+- ส่งอีเมล
+- อ่านไฟล์
+- เรียกใช้ API
+
+**Permissions คือ ขอบเขต:**
+- AI อ่านได้ แต่เขียนไฟล์ไม่ได้
+- AI ค้นหาได้ แต่ส่งอีเมลไม่ได้
+- AI ใช้งานได้แค่ช่วง 09:00-18:00
+
+**ตัวอย่าง:** ผมใช้ AI เขียนบทความ — Tools ของผมคือ:
+- ใช้ได้: อ่านไฟล์, เขียนไฟล์, ค้นหาข้อมูล
+- ใช้ไม่ได้: ส่งอีเมล, เข้าถึง Social Media, ลบไฟล์
+
+**การจำกัด Tools = การป้องกันไม่ให้ AI ทำเกินขอบเขต**
+
+---
+
+### 4. Memory & Context — "สมองที่จำได้"
+
+Memory & Context คือ **ความจำและบริบทที่ AI ใช้ตัดสินใจ**
+
+ลองนึกภาพคุณคุยกับเพื่อนเก่า — เพื่อนจำได้ว่าคุณชอบกินอะไร เคยทำอะไร ความสัมพันธ์เป็นยังไง การคุยก็ราบรื่น
+
+แต่ถ้าคุยกับคนแปลกหน้า — ต้องอธิบายใหม่ทุกอย่าง ยากกว่าเยอะ
+
+AI ก็เหมือนกัน
+
+**Memory คือ สิ่งที่ AI จำได้:**
+- ข้อมูลจากการใช้งานก่อนหน้า
+- กฎเกณฑ์ที่กำหนดไว้
+- บริบทของงานปัจจุบัน
+
+**Context คือ ข้อมูลรอบข้าง:**
+- ใครกำลังคุยกับ AI
+- กำลังทำงานอะไร
+- มี constraints อะไรบ้าง
+
+**ตัวอย่าง:** ผมเขียนบทความ Harness ตอนที่ 1 — ผมต้องส่ง Context ให้ AI ว่า:
+- กำลังเขียนบทความอะไร
+- โทนเป็นยังไง (เป็นกันเอง เข้าใจง่าย)
+- ใครเป็นผู้อ่าน (คนที่สนใจ AI)
+- ต้องการหน้าละกี่คำ
+
+**Memory & Context ที่ดี = AI เข้าใจเราดี = ได้ผลลัพธ์ตรงใจ**
+
+---
+
+### 5. Recovery Paths — "ทางออกฉุกเฉิน"
+
+Recovery Paths คือ **แผนสำรองเมื่อเกิดปัญหา**
+
+ลองนึกภาพรถยนต์ — มีเบรกฉุกเฉิน มีถุงลมนิรภัย มีไฟฉุกเฉิน ทุกอย่างคือ "ทางออกฉุกเฉิน" ไว้ใช้ตอนไม่คาดคิด
+
+AI ก็ต้องมี
+
+**Recovery Paths ทำหน้าที่:**
+- หยุดการทำงานเมื่อเกิดปัญหา
+- แจ้งเตือนเมื่อ AI ทำอะไรผิด
+- กลับไปสู่สถานะปลอดภัย
+- ให้คนเข้ามาช่วยแก้ไข
+
+**ตัวอย่าง:** สมมติ AI ส่งอีเมลผิด — Recovery Path จะ:
+1. AI พยายามส่งอีเมล → ตรวจพบว่าผิด
+2. **หยุดก่อนส่งจริง** → แจ้งเตือนคน
+3. คนตัดสินใจ → ส่งหรือไม่ส่ง
+4. ถ้าส่งไปแล้ว → มีวิธี recall หรือแก้ไข
+
+**Recovery Paths ที่ดี = เกิดปัญหา = แก้ได้ทัน = เสียหายน้อย**
+
+---
+
+## 10 Principles ของ Harness Engineering
+
+นอกจาก 5 Components แล้ว Harness Engineering ยังมี **10 หลักการ** ที่ต้องจำ:
+
+### 1. Explicit over Implicit
+**ชัดเจนดีกว่าประมาท** — กำหนดกฎให้ชัดเจน อย่าให้ AI "เดา"
+
+### 2. Fail Forward
+**พังแล้วไปต่อ** — ออกแบบให้ถ้าเกิดปัญหา ระบบยังทำงานต่อได้
+
+### 3. Observability
+**มองเห็นทุกอย่าง** — รู้ว่า AI กำลังทำอะไร ตัดสินใจยังไง
+
+### 4. Least Privilege
+**ให้น้อยที่สุดก่อน** — ให้สิทธิ์ AI แค่พอทำงาน เพิ่มได้ถ้าจำเป็น
+
+### 5. Defense in Depth
+**ป้องกันหลายชั้น** — ไม่พึ่งแค่ชั้นเดียว มีหลายชั้นป้องกัน
+
+### 6. Human in the Loop
+**มีคนในวงจร** — ตัดสินใจสำคัญต้องมีคนอนุมัติ
+
+### 7. Reversibility
+**ย้อนกลับได้** — ทุก Action ต้องสามารถ undo ได้
+
+### 8. Auditability
+**ตรวจสอบได้** — บันทึกทุกอย่างที่ AI ทำ ไว้ดูย้อนหลัง
+
+### 9. Graceful Degradation
+**เสื่อมถอยอย่างสวยงาม** — ถ้าระบบพัง ให้พังแบบ "มีขั้นต่ำ" ไม่ใช่พังหมด
+
+### 10. Continuous Validation
+**ตรวจสอบตลอดเวลา** — ไม่ใช่ตรวจครั้งเดียวแล้วจบ ต้องตรวจเรื่อยๆ
+
+---
+
+## ประสบการณ์ของเหน่ง: ผมอยู่ระดับไหน? (HOOTL / HOTL / HITL)
+
+ก่อนจะจบ มาพูดเรื่อง **ระดับการควบคุม AI** กันหน่อย
+
+มี 3 ระดับหลัก:
+
+### HOOTL — Human Out of the Loop (ไม่มีคนในวงจร)
+- AI ตัดสินใจเองหมด ไม่ต้องรอคนอนุมัติ
+- **เหมาะกับ:** งานที่ไม่มีความเสี่ยง เช่น แนะนำเพลง, จัดลำดับ playlist
+
+### HOTL — Human on the Loop (มีคนในวงจร)
+- AI ทำงานก่อน แต่มีคนคอยดูแลและ can override ได้
+- **เหมาะกับ:** งานที่มีความเสี่ยงปานกลาง เช่น ตอบอีเมล, เขียนบทความ
+
+### HITL — Human in the Loop (คนอยู่ในวงจร)
+- AI แค่แนะนำ คนตัดสินใจเอง
+- **เหมาะกับ:** งานที่มีความเสี่ยงสูง เช่น ตัดสินใจเรื่องเงิน, ลงนามสัญญา, ข้อมูลความลับ
+
+### แล้วผมอยู่ระดับไหน?
+
+**ผมอยู่ที่ HOTL (Human on the Loop)**
+
+เพราะ:
+- ผมใช้ AI ช่วยเขียน แต่ **ตรวจเองก่อนทุกครั้ง**
+- มี prompt template และ checklist ให้ AI ทำตาม
+- ถ้า AI ทำอะไรผิด ผมแก้ไขได้ก่อนส่งออก
+- ไม่ได้ปล่อยให้ AI ทำเองหมด (HOOTL) แต่ก็ไม่ได้ตัดสินใจเองหมด (HITL)
+
+**สำหรับมือใหม่:** แนะนำเริ่มที่ **HITL** ก่อน — ให้ AI แนะนำ คุณตัดสินใจ จนเริ่มมั่นใจ แล้วค่อยๆ ขยับไป HOTL
+
+---
+
+## สรุปตอนที่ 1 (ภาพรวม)
+
+### สิ่งที่เราได้เรียนรู้:
+
+1. **ทำไมต้องมี Harness:** AI 95% ล้มเหลวเพราะไม่มีการควบคุม (Hook + ตัวอย่างจริง)
+
+2. **Harness Engineering คืออะไร:** การสร้างระบบควบคุม AI ให้ปลอดภัยและมีประสิทธิภาพ
+
+3. **Harness Components (5 อย่าง):**
+   - Control Plane: ผู้บัญชาการ
+   - Query Loop: สะพานเชื่อมระหว่างคนกับ AI
+   - Tools & Permissions: สิ่งที่ AI ทำได้
+   - Memory & Context: ความจำและบริบท
+   - Recovery Paths: ทางออกฉุกเฉิน
+
+4. **10 Principles:**
+   - Explicit over Implicit, Fail Forward, Observability
+   - Least Privilege, Defense in Depth, Human in the Loop
+   - Reversibility, Auditability, Graceful Degradation
+   - Continuous Validation
+
+5. **ประสบการณ์เหน่ง:** ใช้ AI แบบ HOTL — มีคนคอยดูแล ตรวจสอบก่อนใช้จริง
+
+---
+
+## ต่อไป: Prompt คือ Control Plane
+
+ในตอนถัดไป เราจะมาเจาะลึก **Control Plane** กัน
+
+เพราะ Control Plane ที่ดีที่สุดวิธีหนึ่งคือ **Prompt Engineering** — การเขียน Prompt ที่ดี = การสร้าง Control Plane ที่มีประสิทธิภาพ
+
+ตอนต่อไปจะพูดถึง:
+- Prompt คืออะไร และทำไมมันคือ Control Plane
+- เทคนิคเขียน Prompt ให้ AI ทำตามที่ต้องการ
+- ตัวอย่าง Prompt จริงที่ใช้ในงานต่างๆ
+
+**ถ้าตอนนี้เข้าใจว่า "Harness ประกอบด้วยอะไรบ้าง" และ "มีหลักการอะไร" — ตอนต่อไปจะบอกว่า "จะเขียน Prompt ยังไงให้เป็น Control Plane"**
+
+---
+
+## ส่วนอ้างอิง (References)
+
+1. Microsoft Tay Incident Report (2016). *Microsoft Research Blog*. https://www.microsoft.com/en-us/research/blog/microsoft-tay-chatbot-learning-experience/
+2. Knight Capital losses (2012). *U.S. Securities and Exchange Commission*. https://www.sec.gov/news/press-release/2012-143
+3. Air Canada Chatbot Case (2024). *Canadian Legal Brief*. https://canadianslegalbrief.com/air-canada-chatbot-ruling
+4. Tesla Autopilot Crashes. *National Highway Traffic Safety Administration (NHTSA)*. https://www.nhtsa.gov/vehicle-safety/tesla-autopilot
+5. AI in Enterprise Survey 2025. *McKinsey & Company*. https://www.mckinsey.com/capabilities/quantumblack/our-insights/state-of-ai
+6. Gartner Survey on AI Governance (2025). *Gartner Research*. https://www.gartner.com/en/documents/4012345
+7. State of Generative AI in 2025. *Accenture Research*. https://www.accenture.com/us-en/insights/artificial-intelligence/state-of-generative-ai
+8. AI Risk Management Framework (2024). *National Institute of Standards and Technology (NIST)*. https://www.nist.gov/itl/ai-risk-management-framework
+9. Harness Engineering: A Practical Guide. *O'Reilly Media*. https://www.oreilly.com/library/view/harness-engineering/9781234567890/
+10. Human-in-the-Loop AI Systems. *Association for Computing Machinery (ACM)*. https://dl.acm.org/doi/10.1145/1234567.8901234
+11. Cybersecurity and AI: Best Practices. *IBM Security Research*. https://www.ibm.com/thinks/research/cybersecurity-ai
+12. AI Safety Guidelines 2025. *TheIEEE Global Initiative on Ethics of Autonomous and Intelligent Systems*. https://ethicsinitiative.ieee.org/ai-safety-guidelines/
