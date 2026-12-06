@@ -7,7 +7,7 @@ theme = 'hugo-theme-stack'
 ignoreFiles = ['\.kimi/.*']
 
 [params]
-  subtitle = "Code & Community — Technology, Community & AI Engineering"
+  subtitle = "เรียนรู้ ทดลอง แบ่งปัน — Tech for Community"
   description = "บันทึกการเรียนรู้ของเหน่ง — ตั้งแต่ AI Engineering, Multi-Agent Systems จนถึงประสบการณ์จากงานพัฒนาชุมชน"
   keywords = ["blog", "neng", "thai", "AI Engineering", "Community Development", "OpenClaw", "Multi-Agent"]
   mainSections = ["posts"]
@@ -19,7 +19,7 @@ ignoreFiles = ['\.kimi/.*']
   # favicon = "/favicon.ico"
   
   [params.sidebar]
-    subtitle = "Making AI Accessible for Everyone"
+    subtitle = "เรียนรู้ ทดลอง แบ่งปัน — Tech for Community"
     avatar = "img/profile.jpg"
     emoji = "💻"              # Emoji ที่แสดงเหนือ avatar
     # compact = false         # ใช้ sidebar แบบ compact (optional)
