@@ -1,17 +1,23 @@
-+++
-title = '📚 คู่มือ Hugo Stack Theme ฉบับสมบูรณ์'
-date = 2026-04-06T19:00:00+07:00
-draft = false
-tags = ['hugo', 'stack', 'theme', 'guide', 'tutorial']
-categories = ['Tutorial', 'Documentation']
-image = 'cover.jpg'
-description = 'คู่มือการใช้งาน Hugo Stack Theme ทุกฟีเจอร์ ตั้งแต่ติดตั้งจนถึงปรับแต่งขั้นสูง'
-takeaways = [
-  "Hugo Stack คือธีม card-style สำหรับ blogger รองรับ Dark Mode, Responsive, Multilingual, และ Local Search",
-  "ติดตั้งด้วย Git Submodule หรือ Hugo Modules — อัพเดทธีมง่ายโดยไม่กระทบเนื้อหา",
-  "ฟีเจอร์เด่น: TOC Widget, Related Posts, Reading Time, Series Navigation, PhotoSwipe Gallery"
-]
-+++
+---
+title: 📚 คู่มือ Hugo Stack Theme ฉบับสมบูรณ์
+date: 2026-04-06 19:00:00+07:00
+draft: false
+tags:
+- hugo
+- stack
+- theme
+- guide
+- tutorial
+categories:
+- Tutorial
+- Documentation
+image: cover.jpg
+description: คู่มือการใช้งาน Hugo Stack Theme ทุกฟีเจอร์ ตั้งแต่ติดตั้งจนถึงปรับแต่งขั้นสูง
+takeaways:
+- Hugo Stack คือธีม card-style สำหรับ blogger รองรับ Dark Mode, Responsive, Multilingual, และ Local Search
+- ติดตั้งด้วย Git Submodule หรือ Hugo Modules — อัพเดทธีมง่ายโดยไม่กระทบเนื้อหา
+- 'ฟีเจอร์เด่น: TOC Widget, Related Posts, Reading Time, Series Navigation, PhotoSwipe Gallery'
+---
 
 **อัพเดท:** 2026-04-10  
 **เวอร์ชัน:** Hugo Stack v4  

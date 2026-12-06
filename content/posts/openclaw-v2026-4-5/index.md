@@ -1,16 +1,24 @@
-+++
-title = '🚀 OpenClaw v2026.4.5: อัพเดทใหญ่! เพิ่ม Video, Music Generation + 10+ ฟีเจอร์ใหม่'
-date = 2026-04-06T23:00:00+07:00
-draft = false
-tags = ['openclaw', 'release', 'update', 'ai', 'video-generation', 'music-generation']
-categories = ['News', 'OpenClaw', 'AI']
-description = 'สรุปฟีเจอร์ใหม่ OpenClaw v2026.4.5: Video Generation, Music Generation, ComfyUI, 12+ Providers ใหม่ และอื่นๆ อีกมากมาย'
-takeaways = [
-  "OpenClaw v2026.4.5 เพิ่ม Video Generation (ComfyUI), Music Generation (Google Lyria, MiniMax), และ ComfyUI Integration",
-  "รองรับ 12+ Providers ใหม่ รวมถึงโมเดลภาษาไทยและ multimodal models",
-  "อัพเดทระบบ Agent Memory และ Plugin Architecture ให้ยืดหยุ่นขึ้น"
-]
-+++
+---
+title: '🚀 OpenClaw v2026.4.5: อัพเดทใหญ่! เพิ่ม Video, Music Generation + 10+ ฟีเจอร์ใหม่'
+date: 2026-04-06 23:00:00+07:00
+draft: false
+tags:
+- openclaw
+- release
+- update
+- ai
+- video-generation
+- music-generation
+categories:
+- News
+- OpenClaw
+- AI
+description: 'สรุปฟีเจอร์ใหม่ OpenClaw v2026.4.5: Video Generation, Music Generation, ComfyUI, 12+ Providers ใหม่ และอื่นๆ อีกมากมาย'
+takeaways:
+- OpenClaw v2026.4.5 เพิ่ม Video Generation (ComfyUI), Music Generation (Google Lyria, MiniMax), และ ComfyUI Integration
+- รองรับ 12+ Providers ใหม่ รวมถึงโมเดลภาษาไทยและ multimodal models
+- อัพเดทระบบ Agent Memory และ Plugin Architecture ให้ยืดหยุ่นขึ้น
+---
 
 **เผยแพร่:** 6 เมษายน 2569 (2026-04-06)  
 **เวอร์ชั่น:** v2026.4.5  

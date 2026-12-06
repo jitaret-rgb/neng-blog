@@ -1,17 +1,23 @@
-+++
-title = '🎯 AI Engineering ตอนที่ 2: Prompt Engineering สร้างคอนเทนต์ (ฉบับมือใหม่)'
-date = 2026-04-08T17:00:00+07:00
-draft = false
-tags = ['ai-engineering', 'prompt-engineering', 'content-creation', 'beginner-guide']
-categories = ['Tutorial', 'Community Development', 'AI']
-image = 'cover.jpg'
-description = 'คู่มือเขียน Prompt สร้างคอนเทนต์สำหรับงานชุมชน ฉบับมือใหม่ อ่านง่าย ทำตามได้ ไม่ต้องมีพื้นฐาน'
-takeaways = [
-  "Prompt ที่ดีต้องมี 3 องค์ประกอบ: Context + Task + Format — ยิ่งชัดเจน ผลลัพธ์ยิ่งตรงใจ",
-  "เทคนิค Chain-of-Thought ช่วยให้ AI คิดเป็นขั้นตอน ได้ผลลัพธ์ที่มีเหตุผลมากขึ้น",
-  "Prompt Engineering คือทักษะพื้นฐานที่สำคัญที่สุดในการใช้ AI — ไม่ต้องเขียนโค้ดก็ทำได้"
-]
-+++
+---
+title: '🎯 AI Engineering ตอนที่ 2: Prompt Engineering สร้างคอนเทนต์ (ฉบับมือใหม่)'
+date: 2026-04-08 17:00:00+07:00
+draft: false
+tags:
+- ai-engineering
+- prompt-engineering
+- content-creation
+- beginner-guide
+categories:
+- Tutorial
+- Community Development
+- AI
+image: cover.jpg
+description: คู่มือเขียน Prompt สร้างคอนเทนต์สำหรับงานชุมชน ฉบับมือใหม่ อ่านง่าย ทำตามได้ ไม่ต้องมีพื้นฐาน
+takeaways:
+- 'Prompt ที่ดีต้องมี 3 องค์ประกอบ: Context + Task + Format — ยิ่งชัดเจน ผลลัพธ์ยิ่งตรงใจ'
+- เทคนิค Chain-of-Thought ช่วยให้ AI คิดเป็นขั้นตอน ได้ผลลัพธ์ที่มีเหตุผลมากขึ้น
+- Prompt Engineering คือทักษะพื้นฐานที่สำคัญที่สุดในการใช้ AI — ไม่ต้องเขียนโค้ดก็ทำได้
+---
 
 **ซีรีส์: AI Engineering สำหรับนักพัฒนาชุมชน**
 
