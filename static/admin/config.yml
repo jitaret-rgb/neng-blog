@@ -1,0 +1,76 @@
+# Sveltia CMS — neng-blog (neng-lab.com)
+# เอกสาร: https://sveltiacms.app/en/docs
+#
+# Auth ตอนนี้: กด "Sign In with Token" แล้ว paste GitHub PAT
+#   (fine-grained token, repo นี้ repo เดียว, สิทธิ์ Contents: RW)
+# ถ้าอยากได้ปุ่ม Login with GitHub: deploy sveltia-cms-auth บน Cloudflare
+#   Workers แล้วเพิ่ม base_url: <url ของ worker> ใต้ backend นี้
+
+backend:
+  name: github
+  repo: jitaret-rgb/neng-blog
+  branch: main
+
+locale: th
+
+# default ส่วนกลาง (collections ข้างล่าง override เป็นของตัวเองอยู่แล้ว)
+media_folder: static/uploads
+
+collections:
+  - name: posts
+    label: บทความ
+    label_singular: บทความ
+    folder: content/posts
+    create: true
+    slug: "{{slug}}"
+    path: "{{slug}}/index"        # page bundle: posts/<slug>/index.md
+    media_folder: ""              # รูปเก็บในโฟลเดอร์ของบทความเอง
+    public_folder: ""             # อ้างรูปด้วยชื่อไฟล์ล้วน เช่น cover.jpg
+    frontmatter_format: yml       # repo มี TOML+YAML ปนกัน — อ่านได้ทั้งคู่, save จะเขียนเป็น YAML
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - {name: title, label: ชื่อบทความ, widget: string}
+      - {name: date, label: วันที่เผยแพร่, widget: datetime, timezone: Asia/Bangkok}
+      - {name: draft, label: ฉบับร่าง, widget: boolean, default: false, required: false}
+      - {name: description, label: คำอธิบาย (SEO), widget: text, required: false}
+      - name: image
+        label: รูปปก
+        widget: image
+        media_folder: ""
+        public_folder: ""
+        required: false
+        hint: ไฟล์รูปในโฟลเดอร์ของบทความ เช่น cover.jpg
+      - name: categories
+        label: หมวดหมู่
+        widget: list
+        field: {name: category, label: หมวดหมู่, widget: string}
+        required: false
+      - name: tags
+        label: แท็ก
+        widget: list
+        field: {name: tag, label: แท็ก, widget: string}
+        required: false
+      - name: takeaways
+        label: Takeaways
+        widget: list
+        field: {name: takeaway, label: Takeaway, widget: text}
+        required: false
+      - {name: author, label: ผู้เขียน, widget: string, required: false}
+      - name: keywords
+        label: Keywords (SEO)
+        widget: list
+        field: {name: keyword, label: Keyword, widget: string}
+        required: false
+      - {name: lastmod, label: แก้ไขล่าสุด (lastmod), widget: datetime, timezone: Asia/Bangkok, required: false}
+      - {name: lastUpdated, label: อัปเดตล่าสุด (lastUpdated), widget: datetime, timezone: Asia/Bangkok, required: false}
+      - {name: partOfSeries, label: ซีรีส์ (slug), widget: string, required: false}
+      - {name: seriesNumber, label: ลำดับในซีรีส์, widget: number, value_type: int, required: false}
+      - {name: previous, label: บทก่อนหน้า (slug), widget: string, required: false}
+      - {name: next, label: บทถัดไป (slug), widget: string, required: false}
+      - name: aliases
+        label: Aliases (URL เก่า)
+        widget: list
+        field: {name: alias, label: Alias, widget: string}
+        required: false
+      - {name: body, label: เนื้อหา, widget: markdown}
