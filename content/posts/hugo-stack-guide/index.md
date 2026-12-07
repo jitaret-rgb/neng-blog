@@ -11,7 +11,7 @@ tags:
 categories:
 - Tutorial
 - Documentation
-image: cover.jpg
+image: cover-v2.jpg
 description: คู่มือการใช้งาน Hugo Stack Theme ทุกฟีเจอร์ ตั้งแต่ติดตั้งจนถึงปรับแต่งขั้นสูง
 takeaways:
 - Hugo Stack คือธีม card-style สำหรับ blogger รองรับ Dark Mode, Responsive, Multilingual, และ Local Search
