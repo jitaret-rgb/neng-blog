@@ -1386,3 +1386,18 @@ section.newsletter-cta {
   border: 1px solid var(--card-separator-color);
   text-align: center;
 }
+
+/* ============================================
+   ARTICLE LIST COVER ASPECT RATIO (2026-12-06)
+   เปลี่ยนจาก fixed height (--article-image-height
+   150/200/250px ของ theme) เป็น aspect-ratio 1.91:1
+   (มาตรฐาน og:image 1200x630) — รูปปกส่วนใหญ่ของ
+  บล็อกคือ 1200x630 จึงแสดงเต็มไม่ crop บน-ล่างเหมือนเดิม
+   (theme ใช้ object-fit: cover อยู่แล้ว รูปสัดส่วนอื่น
+   จะ crop เฉพาะส่วนที่เกินเล็กน้อยแทนที่จะ 25%)
+   ============================================ */
+
+.article-list article .article-image img {
+  height: auto;
+  aspect-ratio: 191 / 100;
+}
