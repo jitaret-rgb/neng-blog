@@ -198,7 +198,7 @@ grep -n '!\[' index.md
 
 ## Phase 7: Build Test
 
-> ⚠️ container **ไม่มี `hugo`** (เช็ค 2026-11-16) → ข้าม `hugo --gc --minify` ในเครื่องนี้แล้วให้ **CI build หลัง push** (มี Hugo 0.170.0) ตรวจด้วยคำสั่งแทน:
+> ⚠️ container **ไม่มี `hugo`** (เช็ค 2026-11-16) → ข้าม `hugo --gc --minify` ในเครื่องนี้แล้วให้ **CI build หลัง push** (มี Hugo 0.172.4) ตรวจด้วยคำสั่งแทน:
 
 ```bash
 # frontmatter ต้องปิด (เจอ --- อย่างน้อย 2 ตัว)
