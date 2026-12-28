@@ -127,7 +127,7 @@ perl -CSD -Mutf8 -e '$t=do{local $/;<>}; $t=~s/^---.*?---//s; $t=~s/https?:\S+//
 - Phase 4: SEO & Technical (Schema, Key Takeaways, Breadcrumb, robots.txt)
 - Phase 5: Image & Link (cover.jpg, alt text, broken links) — รูปปกจะถูกตรวจด้วย Clef vision อีกครั้งตอน Step 5.0 (host)
 - Phase 6: References (5+ sources)
-- Phase 7: Build Test — ⚠️ container ไม่มี hugo (เช็คแล้ว) → ข้าม build ในเครื่อง พึ่ง CI หลัง push (มี Hugo 0.172.4); ให้ตรวจ YAML parse + โครงไฟล์ด้วย head/grep แทน
+- Phase 7: Build Test — ⚠️ container ไม่มี hugo (เช็คแล้ว) → ข้าม build ในเครื่อง พึ่ง CI หลัง push (มี Hugo 0.173.1); ให้ตรวจ YAML parse + โครงไฟล์ด้วย head/grep แทน
 
 แก้ไขโดยตรง ไม่ต้องถาม แล้วสรุปรายงาน
 ```
@@ -277,7 +277,7 @@ Researcher  →  Content-Writer → Reviewer+Validate → Neng Approve → Push
 | **Brand** | reviewer | Twitter → X |
 | **Frontmatter** | reviewer | YAML ครบ, วันที่ถูก |
 | **SEO** | reviewer | Keywords, description, Schema |
-| **Build** | CI หลัง push | hugo --gc --minify ผ่านบน CI (Hugo 0.172.4) — container ไม่มี hugo |
+| **Build** | CI หลัง push | hugo --gc --minify ผ่านบน CI (Hugo 0.173.1) — container ไม่มี hugo |
 | **Humanizer** | reviewer | tell ภาษา AI: §1/§2/§3/§8/§19 + ข้อความซ้ำ |
 | **Readability** | reviewer | สไตล์คนทั่วไป 8 ข้อ (Step 2) + นับอักขระตรงเป้า (perl) |
 | **Approval** | เหน่ง | เนื้อหา + ดีไซน์ |

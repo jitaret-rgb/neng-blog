@@ -1,5 +1,5 @@
 baseURL = 'https://neng-lab.com/'
-languageCode = 'th-th'
+locale = 'th-th'
 title = 'Neng Lab'
 theme = 'hugo-theme-stack'
 
